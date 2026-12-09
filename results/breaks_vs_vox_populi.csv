@@ -1,0 +1,7 @@
+dating,window,index,direction,n_breaks,share_near,share_random,ratio,p
+polyarchy,-3..7,rule of law,up,122,0.525,0.137,3.838,0.0
+polyarchy,-3..7,rule of law,down,94,0.277,0.073,3.791,0.0
+polyarchy,-3..7,property rights,up,201,0.388,0.117,3.329,0.0
+polyarchy,-3..7,property rights,down,25,0.32,0.051,6.265,0.0
+polyarchy,-3..7,control of corruption,up,77,0.377,0.12,3.142,0.0
+polyarchy,-3..7,control of corruption,down,140,0.157,0.055,2.839,0.0

@@ -1,0 +1,5 @@
+split,outcome,n_novox,slope_novox,se_novox,r2_novox,n_vox,slope_vox,se_vox,r2_vox,diff,se_diff,t_diff
+mean polyarchy 1950-2014 above median,wbgi_rle,38,-0.018,0.072,0.002,38,-0.441,0.092,0.322,-0.423,0.117,-3.609
+mean polyarchy 1950-2014 above median,lgdp,38,-0.333,0.113,0.198,37,-0.428,0.084,0.384,-0.095,0.141,-0.671
+years of electoral democracy 1950-2014 above median,wbgi_rle,39,-0.119,0.114,0.054,37,-0.368,0.061,0.337,-0.248,0.129,-1.92
+years of electoral democracy 1950-2014 above median,lgdp,39,-0.486,0.159,0.293,36,-0.429,0.063,0.492,0.057,0.171,0.334

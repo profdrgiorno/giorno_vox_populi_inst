@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{./}{../figures/}}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage[authoryear,round]{natbib}
+\onehalfspacing
+
+\title{Institutions Are Kept, Not Inherited:\\ Vox Populi and the Persistence of Colonial History}
+\author{Joilson Giorno\thanks{Graduate Program in Economics, Maring\'a State University (UEM), Brazil. E-mail: jgiorno@uem.br. Version 3 (v3), December 2026. Data, code and results: \url{https://github.com/profdrgiorno/giorno_vox_populi}.}}
+\date{Version 3 (v3), December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Why do some former colonies still carry the institutions their colonial past gave them, while others do not? \citet{AJR2001} answer that history sets institutions and institutions persist. We show that history persists only where voters defend it. Using V-Dem data for about 180 countries from 1900 to 2024, we find three results. First, institutions are persistent but not a unit root: shocks fade with half-lives of two to three decades, yet a country level remains. Second, among former colonies with a long democratic experience, settler mortality explains a third of today's rule of law; among those without it, settler mortality explains nothing. Third, when the people demand change, institutions break: upward breaks in rule of law are almost four times more frequent around democratic transitions than at random dates, and still two and a half to three times more frequent when transitions are dated by Boix--Miller--Rosato or Polity instead of V-Dem. A local-projection difference-in-differences shows a jump of 0.08 to 0.10 in the rule-of-law index at the transition that has not faded fifteen years later, and the World Bank's independent measure moves in the same direction. Where voters changed institutions, colonial history explains a tenth of today's rule of law instead of half. Income has not caught up yet within fifteen years. Where inherited institutions were the ones citizens wanted, as in the settler colonies, the voice kept them; about 62 percent of the relation between settler mortality and today's rule of law runs through democratic experience. The voice itself was inherited: polyarchy in 1900--1919 carries about half of that relation. Where inherited institutions were not wanted, the voice changed them, mostly for better but sometimes for worse. We conclude that institutions are not inherited: they are kept, and what voters keep, voters can change.
+
+\medskip
+\noindent\textbf{Keywords:} institutions, persistence, colonial origins, democracy, Vox Populi, structural breaks.\\
+\noindent\textbf{JEL:} O43, P16, N40, H11.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+
+Why are some countries rich and others poor? Twenty-five years ago, \citet{AJR2001} gave an answer that changed the field. Where European settlers faced low mortality, they settled and built institutions that protected property. Where mortality was high, they extracted and left institutions that did not. Those institutions persisted, and they explain a large part of income differences today. History, in this view, sets institutions, and institutions set destiny.
+
+The evidence for persistence is strong. But persistence is an outcome, not a mechanism. Why do institutions persist? Who keeps them in place? And if someone keeps them, can someone else change them?
+
+Think about the United States. The settlers carried with them the institutions they wanted: protection of property, courts and their own assemblies. When the colonial power ruled against those institutions, the settlers separated from England to keep them. The American Revolution did not change the settlers' institutions; it protected them. Canada reached the same end by a slower road, through self-government won inside the empire. In both cases the voice of the people did not need to change the inherited institutions, because they were the ones the people wanted. That is the case \citet{AJR2001} describe: persistence, kept by the voice of the people.
+
+Now think about a colony that inherited institutions its people did not want: rules written for extraction, with weak protection of property. Two things can happen. Where a small group rules without a voice for the people, nothing defends the inherited rules, and they drift with each new ruler, coup and crisis. Where citizens win a voice, they act to change the rules. And the change can go either way: the voice can choose better institutions, or it can choose a leader who promises more today and weakens the rules tomorrow.
+
+So there are three cases, not one. Where inherited institutions are the desired ones, the voice keeps them. Where they are not, the voice changes them, for good or for worse. Where there is no voice, they drift.
+
+This paper puts that idea to the test. Our hypothesis is simple: \emph{institutions persist where Vox Populi, the voice of the people, keeps them, and they change where Vox Populi demands change.} The mechanism that the persistence literature leaves out is the citizen. Colonial history matters, but it matters through the voters who inherited it.
+
+Why call it Vox Populi? The name is not ours. In 1907, \citet{Galton1907} published a short letter in \emph{Nature} with that title. At a livestock fair in Plymouth, 787 visitors had guessed the weight of an ox after slaughter. No single guess was right, but the middle guess, which Galton called the voice of the people, was 1,207 pounds against a true weight of 1,198 pounds, an error of less than one percent. Galton concluded that the result was ``more creditable to the trustworthiness of a democratic judgment than might have been expected.'' Galton asked whether the people judge well. We ask a different question: whether the people's voice keeps or changes the institutions they inherited. But the two questions share one idea: the judgment of many ordinary citizens carries information that no single ruler has.
+
+Why start from the voice of the people at all? Because this paper tests the first link of a larger dynamic theory, which we describe in Section~\ref{sec:frame}. In that theory, Vox Populi is where change begins: the voice of the people induces changes in institutions, institutions set the return on investment, and the return decides whether a country lives a growth miracle or falls into a trap. If the first link fails, the chain has no start.
+
+We test four predictions with V-Dem data for about 180 countries from 1900 to 2024, with settler mortality from \citet{AJR2001} as distributed in the Quality of Government data, and with democratic transitions dated by three independent sources.
+
+\textbf{Is institutional history a unit root?} No. Over a century, the sum of the two autoregressive coefficients is 0.966 for rule of law, 0.971 for property rights and 0.977 for control of corruption, all significantly below one. Shocks fade with half-lives of 22 to 31 years. But a country level remains: the correlation between institutions in the 1900s and in the 2020s is still 0.55 to 0.69.
+
+\textbf{Does colonial history bind where there is no voice?} No. Among former colonies with below-median democratic experience from 1950 to 2014, settler mortality explains none of today's rule of law ($R^2=0.00$). Among those above the median, it explains a third ($R^2=0.32$). Colonial history persists through Vox Populi, not through its absence.
+
+\textbf{Does the voice change institutions?} Yes. We date breaks in each country's institutions with the \citet{BaiPerron1998,BaiPerron2003} method. Upward breaks in rule of law fall near a democratic transition 36 to 53 percent of the time, against 12 to 16 percent if breaks were placed at random. Downward breaks fall near autocratic reversals in the same way. A local-projection difference-in-differences \citep{Dube2023} shows that rule of law jumps at the transition and is still higher fifteen years later.
+
+\textbf{Does change erase history?} Largely, yes. Among former colonies whose rule of law broke upward after a democratization, settler mortality explains 9 percent of today's rule of law; among the others, it explains 52 percent.
+
+What do these results mean? They do not reject \citet{AJR2001}. They explain when their result holds and when it does not. Persistence is the special case where voters inherited good rules and chose to keep them. Where there was no voice, institutions drifted and history lost its grip. Where voters demanded change, the break came and lasted. Our contribution is to name the keeper of institutions and to show that the keeper can also be the reformer.
+
+The paper connects with a companion paper \citep{GiornoTebaldi2026}, which shows with ICRG data for 2000--2020 that institutional shocks fade and that reforms should target the effective rate of return on investment. Here we take the long view: a century of data, the colonial origins argument, and the political mechanism behind change.
+
+Section~\ref{sec:lit} places the question in the literature. Section~\ref{sec:frame} places the paper in the dynamic theory and gives a simple framework and its predictions. Section~\ref{sec:data} describes the data. Sections~\ref{sec:persist} to~\ref{sec:income} present the results. Section~\ref{sec:limits} discusses what is not yet proven, and Section~\ref{sec:concl} concludes.
+
+\section{What the literature explains and what it leaves out}\label{sec:lit}
+
+The literature on institutions and development agrees on one point: institutions matter for income. It disagrees on where institutions come from and whether they can change.
+
+\textbf{History sets institutions.} \citet{AJR2001,AJR2002} use settler mortality and pre-colonial prosperity to show that colonial strategies shaped institutions, and that those institutions explain income today. \citet{EngermanSokoloff1997} reach a related conclusion through factor endowments and inequality. \citet{Dell2010} shows that a colonial labour system in Peru still affects outcomes centuries later. \citet{Nunn2009} reviews this body of work. In all of it, the mechanism of persistence is left implicit: institutions persist because they persist.
+
+\textbf{The measures and the instrument are questioned.} \citet{Albouy2012} questions the settler mortality data. \citet{Glaeser2004} argue that human capital, not institutions, is the deeper cause, and that institutions measured by outcomes are not institutions at all. These critiques question the evidence but do not offer a mechanism for persistence either.
+
+\textbf{Democracy changes outcomes.} A separate literature studies democratic transitions. \citet{Papaioannou2008} and \citet{ANRR2019} show that democratization raises income over the following decades. \citet{AcemogluRobinson2006} model democracy as a commitment device: elites concede the vote when they cannot promise future redistribution any other way. This literature treats democracy as an event that changes policy and growth. It does not ask whether democracy is also the mechanism that keeps or breaks institutional history.
+
+\textbf{Development crosses thresholds.} A third line of work explains how economies move from stagnation to growth. In \citet{GoodfriendMcDermott1995}, a growing population makes room for more specialization, and once specialization is large enough, the return to learning exceeds its cost: people start to accumulate human capital and industrial growth begins. \citet{DiasMcDermott2006} bring institutions into this process through entrepreneurs: better institutions mean less income diversion, which creates a greater supply of entrepreneurs, a larger demand for human capital and faster structural transformation. These models explain what happens once institutions are given. They do not ask who chooses the institutions.
+
+\textbf{What is missing.} The two literatures do not talk to each other. One says institutions persist; the other says democratization changes outcomes. Neither asks the question that joins them, and that the threshold models leave open: \emph{does institutional history persist because voters keep it, and does it break when voters demand change?} That is the mechanism we isolate.
+
+\section{A simple framework: who keeps institutions?}\label{sec:frame}
+
+\subsection{Where this paper sits: a dynamic theory}
+
+Before the framework, the reader should see the whole picture, so that it is clear upfront why we start from Vox Populi. Figure~\ref{fig:chain} shows the causal chain of the dynamic theory that this paper belongs to.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, text width=2.05cm, minimum height=1.25cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  lab/.style={font=\scriptsize, align=center}]
+\node[box, fill=blue!12, very thick] (vox) {\textbf{Vox Populi}\\ the voice of the people};
+\node[box, right=0.42cm of vox] (inst) {\textbf{Institutions}\\ turn change into policies};
+\node[box, right=0.42cm of inst] (erri) {\textbf{ERRI}\\ the return set by institutions};
+\node[box, right=0.42cm of erri] (trend) {\textbf{Trend}\\ miracles or traps};
+\node[box, right=0.42cm of trend] (cycle) {\textbf{True cycle}\\ a damped oscillation};
+\node[box, right=0.42cm of cycle] (asset) {\textbf{Asset prices}\\ trend, cycle and jumps};
+\draw[arr] (vox) -- (inst); \draw[arr] (inst) -- (erri); \draw[arr] (erri) -- (trend);
+\draw[arr] (trend) -- (cycle); \draw[arr] (cycle) -- (asset);
+\draw[arr, dashed] (trend.north) to[out=150, in=30] node[lab, above] {institutional stabilization: once entrepreneurship crosses a threshold $\bar{E}$,\\ entrepreneurs add one more voice to Vox Populi} (vox.north);
+\draw[thick, blue!60!black] ([yshift=-0.25cm]vox.south west) -- ([yshift=-0.25cm]inst.south east)
+  node[midway, below, lab, text=blue!60!black] {\textbf{tested in this paper}};
+\draw[thick, gray] ([yshift=-0.25cm]erri.south west) -- ([yshift=-0.25cm]erri.south east)
+  node[midway, below, lab, text=gray] {companion paper};
+\end{tikzpicture}
+\caption{The causal chain of the dynamic theory}\label{fig:chain}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\emph{Notes:} The voice of the people induces changes, which we call quanta of change: social movements, elections, reforms, but also autocratic decisions and the public acceptance of bad policies. Institutions turn these quanta into economic and social policies. Every change lands on the effective rate of return on investment (ERRI), and through it on the long-run trend and on the true business cycle; markets price all three. This paper tests the first link. The ERRI link is the subject of \citet{GiornoTebaldi2026}, and the trend and cycle links of \citet{GiornoGiorno2026}.
+\end{minipage}
+\end{figure}
+
+How does the chain work? It starts with the people. The voice of the people induces quanta of change: a social movement that pushes rulers to a good or a bad policy, a democratic transition, a reform, but also an autocratic decision taken where there is no voice, a popular policy designed only to keep power, or the public acceptance of corruption. Institutions turn these quanta into economic and social policies. Every policy lands on the effective rate of return on investment (ERRI), the return that institutions allow investors in physical and human capital to expect.
+
+What happens next depends on the direction of the change. When the ERRI rises, through good and sustainable long-run policies, innovation, entrepreneurship and competition, the trend shifts up and a growth miracle can begin. When the ERRI falls, through bad policies, corruption, an inefficient legal system and high governance costs, the country falls into a trap. These permanent shifts in the trend also hide the true business cycle, and markets price the trend, the cycle and the jumps between them.
+
+The chain also closes on itself. Once entrepreneurship crosses a threshold $\bar{E}$, entrepreneurs add one more voice to Vox Populi. The threshold has deep roots in our own earlier work: in \citet{GoodfriendMcDermott1995}, growth begins once specialization makes learning worthwhile, and in \citet{DiasMcDermott2006}, better institutions raise the supply of entrepreneurs, who in turn raise the demand for human capital. Why does that voice matter? Because entrepreneurs live from the return on investment, so they defend the institutions that raise it. Below the threshold they are too few to be heard; above it, they become part of the voice of the people. At the same time, citizens see the economic results of the institutions they chose. This stabilizes both: the swings of Vox Populi become smaller and institutions become stronger. In the language of our framework, entrepreneurship above $\bar{E}$ moves what the people desire, $\mu^{*}_i$, toward institutions that raise the ERRI, and makes the voice harder to capture by a leader who promises more today and weakens the rules tomorrow.
+
+Why, then, does this paper start with Vox Populi? Because it is the first link. If the voice of the people neither keeps nor changes institutions, the rest of the chain has no beginning, and institutions would be what the persistence view says they are: an inheritance. The tests below ask whether the first link holds in a century of data.
+
+\subsection{The first link: a simple framework}
+
+We do not build a full model of the first link here; we state the mechanism and the predictions it implies, so that the tests are disciplined by an idea and not by the data.
+
+Let $\mu_{it}$ be the quality of institutions in country $i$ at time $t$, and let $V_{it}\in\{0,1\}$ indicate whether citizens have an effective voice. Let $\bar{\mu}_i$ be the level inherited from colonial history, and let $\mu^{*}_{i}$ be the level the citizens of country $i$ desire. The distinction between the two is the heart of the framework: the inherited institutions may or may not be the ones the people want.
+
+\textbf{Without voice ($V_{it}=0$).} Institutions are chosen by whoever holds power. Each new ruler, coup or crisis moves them. We write
+\begin{equation}
+\mu_{i,t+1} = \rho\,\mu_{it} + (1-\rho)\,m_t + \varepsilon_{it}, \qquad \rho<1, \label{eq:novoice}
+\end{equation}
+where $m_t$ is a common level for countries without voice and $\varepsilon_{it}$ are shocks from changes of ruler. The inherited level $\bar{\mu}_i$ fades at rate $\rho$, and differences among these countries are dominated by recent shocks, not by history.
+
+\textbf{With voice ($V_{it}=1$).} Citizens compare the institutions they have with the institutions they want. They keep the rules when the two are close, and they demand change when the gap is larger than the cost of changing. We write
+\begin{equation}
+\mu_{i,t+1} = \mu_{it} + \Delta_{it}, \qquad \Delta_{it}=\begin{cases} 0 & \text{if } |\mu^{*}_{i}-\mu_{it}| \le c,\\ \mu^{*}_{i}-\mu_{it} & \text{if } |\mu^{*}_{i}-\mu_{it}| > c,\end{cases} \label{eq:voice}
+\end{equation}
+where $c$ is the cost of changing institutions. Three things follow.
+
+First, where the inherited institutions are the desired ones, $\bar{\mu}_i\approx\mu^{*}_i$, the voice keeps them and history persists. This is the settler colonies' case, and it is the case \citet{AJR2001} describe. Independence from the colonial power can be part of it: the settlers of the United States separated from England to keep their institutions, not to change them.
+
+Second, where the inherited institutions are not the desired ones, the voice changes them, and the level jumps to $\mu^{*}_i$.
+
+Third, the jump can go either way. Nothing in (\ref{eq:voice}) says that $\mu^{*}_i$ is above $\mu_{it}$. Citizens may choose better institutions, or they may choose a leader who promises more today and weakens the rules. The voice of the people is the mechanism of change, not a guarantee of good change.
+
+Why would a change made by voters last? Because the same voters who demanded it defend it afterwards. Under (\ref{eq:voice}), a change is undone only if voice is lost or if what voters desire changes.
+
+The framework gives six predictions. We test the first five in this paper and the sixth in part:
+\begin{itemize}
+\item[\textbf{P1.}] Institutions are persistent but not a unit root: shocks fade, and differences across countries remain.
+\item[\textbf{P2.}] Where citizens have a voice, colonial history persists only if the inherited institutions are the ones they desire; where they are not, the voice changes them (P4). Where there is no voice, colonial history loses its power through drift.
+\item[\textbf{P3.}] Breaks in institutions cluster at democratic transitions (upward) and autocratic reversals (downward), and breaks after transitions last.
+\item[\textbf{P4.}] Where voice demanded change, colonial history loses its power to predict today's institutions.
+\item[\textbf{P5.}] The voice can also choose worse: some downward breaks in institutions begin while the country is still a democracy.
+\item[\textbf{P6.}] The voice itself can be inherited. Where settlers came in large numbers from a country with a voice, they brought that voice with them, and its strength depends on how much voice the home country had and on how many settlers came.
+\end{itemize}
+
+\section{Data}\label{sec:data}
+
+\textbf{Institutions.} We use version 16 of the V-Dem country-year data \citep{VDem2026}. We study three indices on a 0--1 scale: rule of law (\texttt{v2x\_rule}), property rights (\texttt{v2xcl\_prpty}) and control of corruption, defined as one minus the political corruption index (\texttt{v2x\_corr}). The panel covers 183 countries from 1900 to 2024, with about 105 years per country on average. As an outside measure we use the World Bank's rule-of-law estimate \citep{Kaufmann2011}, available from 1996.
+
+\textbf{Vox Populi.} We measure voice with V-Dem's electoral democracy index (polyarchy). We date democratic transitions in three ways: (i) a rise of at least 0.2 in polyarchy within five years; (ii) the transitions coded by \citet{BMR2013}; and (iii) a rise of at least 6 points in the Polity2 score within three years \citep{Polity5}. Autocratic reversals are dated symmetrically. Episodes less than five years apart are counted once. This gives 194, 136 and 177 democratizations and 89, 94 and 147 reversals, respectively.
+
+\textbf{Colonial history.} Log settler mortality comes from \citet{AJR2001} as distributed in the Quality of Government standard cross-section, January 2026 \citep{QoG2026}. Merged with V-Dem and the World Bank's rule-of-law estimate, the sample has 76 countries. Seventy are former colonies. Six have settler-mortality values in the Quality of Government file but were never colonized: France, the United Kingdom, China, Thailand, Ethiopia and Afghanistan. We keep them in the main tables and show in Table~\ref{tab:smalln} that dropping them changes no result. Income is log GDP per head at purchasing power parity from the World Development Indicators, also from the Quality of Government file.
+
+\section{A century of persistence: shocks fade, a level remains}\label{sec:persist}
+
+Is institutional history a unit root? If it were, every shock would last forever, and colonial history would be destiny. We estimate, for each index,
+\begin{equation}
+\mu_{it}=\eta_i+\tau_t+\rho_1\mu_{i,t-1}+\rho_2\mu_{i,t-2}+e_{it},
+\end{equation}
+with country and year effects. The persistence of a shock is measured by $\rho_1+\rho_2$. With about 105 years per country, the bias of the within estimator \citep{Nickell1981} is small, about $-0.02$.
+
+\begin{table}[H]
+\centering
+\caption{Persistence of institutions, V-Dem, 1900--2024}\label{tab:ar2}
+\small
+\begin{tabular}{lccc}
+\toprule
+& Rule of law & Property rights & Control of corruption \\
+\midrule
+$\rho_1+\rho_2$, 1900--2024 & 0.966 (0.003) & 0.971 (0.003) & 0.977 (0.002) \\
+$\rho_2$ & $-0.176$ (0.016) & $-0.061$ (0.017) & $-0.100$ (0.015) \\
+Half-life of a shock (years) & 22 & 25 & 31 \\
+$\rho_1+\rho_2$, 1900--1949 & 0.922 & 0.933 & 0.932 \\
+$\rho_1+\rho_2$, 1950--1999 & 0.938 & 0.942 & 0.947 \\
+$\rho_1+\rho_2$, 2000--2024 & 0.858 & 0.807 & 0.848 \\
+\midrule
+CIPS statistic (unit root) & $-1.75$ & $-1.95$ & $-2.20$ \\
+\quad simulated $p$-value & 0.54 & 0.19 & 0.005 \\
+Correlation of 1900s level with 2020s level & 0.69 & 0.58 & 0.55 \\
+Countries & 183 & 183 & 183 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} Within estimates with country and year effects; standard errors in parentheses. The unit root $\rho_1+\rho_2=1$ is rejected at $z\approx-11$ for all three indices over 1900--2024. The 2000--2024 estimates have a larger Nickell bias (about $-0.08$). CIPS is the cross-sectionally augmented panel unit-root test of \citet{Pesaran2007} on a balanced panel of 114--115 countries, $T=125$, with simulated critical values. The last row reports the slope of the 2020s level on the 1900s level, both standardized, for 122--124 countries observed throughout.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:ar2} gives three answers. First, the sum is significantly below one for all three indices: institutions are not a unit root. Second, the second lag is negative in all three. A shock is partly reversed in the following year, and the second lag works against long memory, not for it. Third, persistence over a century is much higher than in our companion paper with ICRG data \citep{GiornoTebaldi2026}, where the half-life is about five years. The difference shrinks in V-Dem's own data after 2000, where the sum falls to 0.81--0.86, close to the ICRG estimate.
+
+But persistence of shocks is not the whole story. The panel unit-root test that allows for world-wide shocks rejects the unit root only for corruption. And the correlation between each country's level in the 1900s and in the 2020s fell from one to 0.55--0.69, then stopped falling after 2000. If only shocks persisted and every country shared one mean, that correlation would be about 0.02 today. The gap between 0.02 and 0.69 is a country level that history left behind.
+
+So prediction P1 holds, and it leaves a question open. Who keeps that level in place?
+
+\section{Where is colonial history still binding?}\label{sec:where}
+
+If voters keep institutions, colonial history should bind where voters had a voice, and fade where they did not. We split the 76 countries of the settler-mortality sample at the median of their average polyarchy from 1950 to 2014 and regress today's rule of law on log settler mortality in each group. These are two separate cross-section regressions, one for each group of 38 countries, not a pooled panel. The test of the difference between the two slopes comes from one pooled regression of the 76 countries with an interaction between settler mortality and the group.
+
+\begin{table}[H]
+\centering
+\caption{Settler mortality and today's institutions, by Vox Populi}\label{tab:vox}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{No Vox Populi} & \multicolumn{2}{c}{Vox Populi} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Outcome & Slope & $R^2$ & Slope & $R^2$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Split by average polyarchy, 1950--2014}} \\
+World Bank rule of law & $-0.018$ (0.072) & 0.00 & $-0.441$ (0.092) & 0.32 \\
+Log GDP per head & $-0.333$ (0.113) & 0.20 & $-0.428$ (0.084) & 0.38 \\
+\multicolumn{5}{l}{\emph{Split by years of electoral democracy, 1950--2014}} \\
+World Bank rule of law & $-0.119$ (0.114) & 0.05 & $-0.368$ (0.061) & 0.34 \\
+Log GDP per head & $-0.486$ (0.159) & 0.29 & $-0.429$ (0.063) & 0.49 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} OLS of the outcome on log settler mortality within each group; heteroskedasticity-robust (HC1) standard errors in parentheses. Groups are split at the median: 38 countries each in the first split, 39 and 37 in the second (one fewer for GDP in the second group). The difference in the rule-of-law slope between groups has $t=-3.6$ in the first split and $t=-1.9$ in the second. Years of electoral democracy count years with polyarchy of at least 0.5.
+\end{minipage}
+\end{table}
+
+The answer in Table~\ref{tab:vox} is the opposite of what one might expect from a pure persistence story. Among former colonies without Vox Populi, settler mortality explains nothing of today's rule of law. Their ranking in the 1900s also carries little into today: the correlation of rule of law between 1900--1919 and 2015--2024 is 0.30 in this group, against 0.72 among countries with Vox Populi. These countries are not frozen in their colonial institutions. Their institutions are low and unstable, and history does not sort them.
+
+Among countries with Vox Populi, colonial history explains a third of today's rule of law. Why so much, if the voice can also change institutions? Because this group mixes two kinds of countries. Many of them are settler colonies, such as the United States, Canada, Australia and New Zealand, which inherited the institutions they wanted and kept them. Others inherited institutions they did not want and changed them. The first kind keeps the link with colonial history; the second breaks it. Table~\ref{tab:p4} below separates the two, and shows that where the voice broke with the past, colonial history explains only a tenth of today's rule of law.
+
+What does this mean for the persistence view? It means that persistence works through the voice of the people, not in spite of it: where there is no voice, history drifts away; where there is a voice, history persists only if the people want it to. This is prediction P2.
+
+A reader may ask whether the flat slope among countries without voice is only a matter of less variation. It is partly a fair concern: settler mortality is higher on average in that group (5.25 against 3.89 in logs), and 24 of the 28 Sub-Saharan African countries in the sample fall in it. We return to this point in Section~\ref{sec:limits}. But less variation cannot explain why the 1900s ranking itself fails to carry into today in that group.
+
+\subsection{Is the sample too small?}
+
+Each group has only 38 countries, so a fair question is whether the result rests on large-sample formulas that do not hold here. Table~\ref{tab:smalln} answers it in four ways.
+
+\begin{table}[H]
+\centering
+\caption{Robustness of Table~\ref{tab:vox} to the small sample}\label{tab:smalln}
+\small
+\begin{tabular}{p{0.52\textwidth}cc}
+\toprule
+Test & Estimate & Inference \\
+\midrule
+\multicolumn{3}{l}{\emph{1. Difference in slopes, World Bank rule of law (Vox Populi minus none)}} \\
+\quad Permutation test, 10,000 random splits & $-0.423$ & $p=0.0002$ \\
+\quad Pairs bootstrap, 5,000 draws & $-0.423$ & 95\% CI $[-0.69,\,-0.20]$ \\
+\multicolumn{3}{l}{\emph{2. Pooled, all 76 countries, continuous voice (no median split)}} \\
+\quad Settler mortality $\times$ voice, World Bank rule of law & $-0.062$ & (0.044) \\
+\quad Settler mortality $\times$ voice, V-Dem rule of law & $0.020$ & (0.011) \\
+\multicolumn{3}{l}{\emph{3. How much of the AJR slope runs through voice (World Bank rule of law)}} \\
+\quad Settler mortality alone & $-0.350$ & (0.057) \\
+\quad Settler mortality, controlling for voice & $-0.132$ & (0.054) \\
+\quad Voice (one standard deviation) & $0.522$ & (0.080) \\
+\multicolumn{3}{l}{\emph{4. Panel, 1950--2024, 5,320 country-years, voice varying over time}} \\
+\quad Settler mortality $\times$ lagged voice, V-Dem rule of law & $-0.041$ & (0.034) \\
+\quad Lagged voice & $0.843$ & (0.059) \\
+\multicolumn{3}{l}{\emph{5. The 70 former colonies only (six never-colonized countries dropped)}} \\
+\quad Slope, no Vox Populi (35 countries) & $-0.028$ & (0.079) \\
+\quad Slope, Vox Populi (35 countries) & $-0.470$ & (0.130) \\
+\quad Difference in slopes & $-0.442$ & (0.152) \\
+\quad Share of the AJR slope through voice & 59\% & \\
+\quad Slope, Vox Populi break (33) vs.\ none (37) & $-0.137$ vs.\ $-0.467$ & $t=2.4$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} Voice is average polyarchy 1950--2014 (standardized in panels 2 and 3) or, in panel 4, the average polyarchy of the five previous years. Panels 2 and 3: OLS with HC1 standard errors. Panel 4: year effects, standard errors clustered by country (76 clusters). The permutation test reshuffles which countries belong to the Vox Populi group; the bootstrap redraws countries with replacement. Panel 5 drops France, the United Kingdom, China, Thailand, Ethiopia and Afghanistan.
+\end{minipage}
+\end{table}
+
+The permutation test and the bootstrap do not use large-sample formulas, and both confirm the difference: a split as different as ours appears by chance in two of 10,000 random splits, and the bootstrap interval excludes zero.
+
+The pooled regressions give a more nuanced answer. When voice enters as a continuous variable, the interaction with settler mortality has the expected sign for the World Bank measure but is not significant, and the panel with time-varying voice gives the same picture. The contrast is clearest between groups, not along a straight line. One reading is a threshold: what matters is whether a country has an effective voice, not a little more or a little less of it.
+
+The third panel gives the cleanest message, and it speaks directly to the persistence view. Settler mortality predicts voice: high-mortality colonies had less democratic experience (slope $-0.086$, s.e.\ 0.016). And once voice is controlled for, the settler-mortality slope falls from $-0.350$ to $-0.132$: about 62 percent of the AJR relation between colonial history and today's rule of law runs through Vox Populi. For log GDP per head the share is 34 percent. This is what our mechanism says: colonial history persists largely through the voice of the people who inherited it.
+
+A sample of 76 countries is the limit of the settler-mortality data, not of our design. Adding years does not add independent information on a variable that is fixed for each country. The tests in Section~\ref{sec:change} do not have this limit: they use all countries and all years.
+
+\subsection{The voice was also inherited}\label{sec:inherited}
+
+Why is democratic experience correlated with settler mortality ($-0.56$ in our sample)? Our answer is simple: in the settler colonies, the voice itself was inherited. The settlers brought their assemblies and their vote with them, and they fought only to keep them. That is prediction P6.
+
+We test it in two directions with the earliest voice V-Dem measures for these countries, average polyarchy in 1900--1919.
+
+\begin{table}[H]
+\centering
+\caption{The inherited voice: polyarchy in 1900--1919}\label{tab:inherited}
+\small
+\begin{tabular}{lccc}
+\toprule
+& Early voice & \multicolumn{2}{c}{World Bank rule of law today} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-4}
+& (1) & (2) & (3) \\
+\midrule
+Log settler mortality & $-0.073$ (0.015) & $-0.350$ (0.057) & $-0.153$ (0.067) \\
+Early voice (one standard deviation) & & & $0.430$ (0.086) \\
+$R^2$ & 0.38 & 0.30 & 0.46 \\
+Countries & 76 & 76 & 76 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} OLS with HC1 standard errors. Early voice is average V-Dem polyarchy in 1900--1919. Early voice alone explains 42\% of today's rule of law (slope 0.557, s.e.\ 0.054), more than settler mortality alone. With V-Dem rule of law in 2015--2024 as the outcome, 55\% of the settler-mortality slope runs through early voice; with log GDP per head, 28\%. Early voice also predicts voice in 1950--2014 (slope 0.896, s.e.\ 0.126), while settler mortality adds little once early voice is known ($-0.021$, s.e.\ 0.013).
+\end{minipage}
+\end{table}
+
+The test runs both ways. First, settler mortality predicts the early voice: where settlers could live, the voice was stronger in 1900--1919 (column 1). The countries with the highest early voice are New Zealand, Australia, Canada and the United States, followed by Argentina, Uruguay and Chile. Second, the early voice predicts today's rule of law better than settler mortality does, and when both enter together, the settler-mortality slope falls from $-0.350$ to $-0.153$ (columns 2 and 3). About 56 percent of the link between colonial history and today's rule of law runs through the voice that existed a century ago. And that voice persisted: it predicts democratic experience after 1950, while settler mortality adds little once the early voice is known.
+
+What did the settlers hand down, then? Above all, a voice. \citet{AJR2001} could reply that settlers brought both good institutions and the vote. We agree, and that is our point: the institutions persisted because the inherited voice defended them.
+
+\textbf{A testable hypothesis: imported voice through settler numbers.} If the voice came with the settlers, its strength should depend on two things: how much voice the settlers had in their home country, and how many of them came. The United States and Canada inherited England's voice; Brazil inherited Portugal's, and Spanish America inherited Spain's, from monarchies with much less voice to pass on. But the colonizer alone is not enough: Britain also ruled India and Nigeria, where it sent administrators, not citizens with a vote. We therefore propose to measure the imported voice of country $i$ as
+\begin{equation}
+\text{ImportedVoice}_i=\sum_{k} s_{ik}\,D_k,
+\end{equation}
+where $s_{ik}$ is the share of country $i$'s population descending from origin country $k$ \citep{PuttermanWeil2010} and $D_k$ is the democracy of origin country $k$ (V-Dem polyarchy, which starts in 1789, averaged over the decades before independence). A simpler version uses the share of Europeans in the population, as in \citet{AJR2001} or \citet{EasterlyLevine2016}, times the colonizer's democracy. The prediction is that imported voice predicts the early voice and today's institutions, and takes over most of the settler-mortality effect. Using the colonizer's level of democracy, which changed over time within the same legal family, also separates the voice from legal origins, the channel emphasized by \citet{LaPorta2008}. One more channel must be held fixed. In \citet{GoodfriendMcDermott1995}, population and market size drive specialization and the start of growth, so more settlers also means a larger market, not only a stronger voice. The test should therefore control for population and its density around 1900, to separate the voice the settlers brought from the market they created. The data for this test are not yet in our files.
+
+\section{When the voice demands change}\label{sec:change}
+
+If voters keep institutions, they can also change them. Prediction P3 says that breaks in institutions should come with democratic transitions, and that they should last.
+
+\subsection{Dating the breaks}
+
+For each country and index, we estimate the dates of shifts in the mean with the method of \citet{BaiPerron1998,BaiPerron2003}. We allow up to five breaks, require each regime to last at least 15 years, and choose the number of breaks with the modified Schwarz criterion of \citet{LWZ1997}. We keep breaks that shift the index by at least 0.1. This gives breaks for about 155 countries per index, with about three breaks per country on average.
+
+\subsection{Do breaks fall near democratic transitions?}
+
+For each break, we ask whether it falls within three years before to seven years after a democratization (for upward breaks) or an autocratic reversal (for downward breaks). We compare the observed share with the share expected if each break were placed at random within the feasible years of its own country, using 2,000 draws.
+
+\begin{table}[H]
+\centering
+\caption{Share of institutional breaks near a democratic transition or reversal}\label{tab:breaks}
+\small
+\begin{tabular}{llcccc}
+\toprule
+& & & \multicolumn{3}{c}{Transitions dated by} \\
+\cmidrule(lr){4-6}
+Index & Break & Breaks & V-Dem polyarchy & Boix--Miller--Rosato & Polity2 \\
+\midrule
+Rule of law & upward & 122 & 0.53 \,[0.14] & 0.36 \,[0.12] & 0.40 \,[0.16] \\
+ & downward & 94 & 0.28 \,[0.07] & 0.26 \,[0.08] & 0.45 \,[0.14] \\
+Property rights & upward & 201 & 0.39 \,[0.12] & 0.20 \,[0.09] & 0.29 \,[0.13] \\
+ & downward & 25 & 0.32 \,[0.05] & 0.16 \,[0.07] & 0.60 \,[0.13] \\
+Control of corruption & upward & 77 & 0.38 \,[0.12] & 0.31 \,[0.12] & 0.35 \,[0.14] \\
+ & downward & 140 & 0.16 \,[0.06] & 0.14 \,[0.07] & 0.20 \,[0.12] \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} Share of breaks of at least 0.1 that fall from three years before to seven years after a democratization (upward breaks) or an autocratic reversal (downward breaks). In brackets, the share expected if each break were placed at random within its country's feasible years (mean of 2,000 draws). All observed shares exceed the random share with simulated $p<0.01$, except downward property-rights breaks with Boix--Miller--Rosato dates ($p=0.07$). A window of five years on either side gives the same picture.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:breaks} answers yes. Upward breaks in rule of law are two and a half to four times more frequent near democratizations than at random dates, depending on the dating, and downward breaks are more than three times more frequent near reversals. The result does not depend on V-Dem's own coding of democracy: it holds with the Boix--Miller--Rosato and Polity dates, which come from different sources and different rules.
+
+Who are these countries? Among the 64 upward breaks in rule of law that follow a democratization, we find Italy and France in 1946, Spain in 1977, Argentina in 1983, Uruguay in 1985, Brazil in 1988, Chile, the Czech Republic and Bulgaria in 1990, South Africa in 1994, Indonesia in 1999 and Tunisia in 2010. The average shift is 0.29 on the 0--1 scale. Only 8 of the 64 were later reversed by half or more.
+
+\subsection{The timing: an event study}
+
+Breaks tell us that institutions change near transitions. They do not tell us the timing precisely. For that, we estimate a local-projection difference-in-differences \citep{Jorda2005,Dube2023}:
+\begin{equation}
+\mu_{i,t+h}-\mu_{i,t-1}=\beta_h\,D_{it}+\tau_{t}^{h}+u_{it}^{h}, \qquad h=-10,\dots,15,
+\end{equation}
+where $D_{it}=1$ if country $i$ has a democratic transition in year $t$ according to \citet{BMR2013}. The control group contains country-years that remain autocratic throughout the window; transitions are kept whatever happens afterwards, so later reversals are counted against the effect. Standard errors are clustered by country. There are 127 to 140 transitions in the V-Dem sample, depending on the horizon, and 17 to 30 in the World Bank sample after 1996.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{event_study_rule_of_law.png}
+\caption{Rule of law around democratic transitions}\label{fig:es}
+\begin{minipage}{0.95\textwidth}\footnotesize
+\emph{Notes:} Local-projection difference-in-differences estimates of the change in rule of law from the year before a democratic transition (Boix--Miller--Rosato dating) to $h$ years after, against countries that stay autocratic; year fixed effects; 95\% intervals from standard errors clustered by country. Panel (a): V-Dem rule-of-law index, 1900--2024, 127--140 transitions. Panel (b): World Bank rule-of-law estimate, 1996 onward, horizons with at least 15 transitions.
+\end{minipage}
+\end{figure}
+
+Figure~\ref{fig:es} shows the result. Rule of law jumps by 0.075 (s.e.\ 0.012) in the year of the transition and by 0.105 (0.017) two years later. Ten years later it is still 0.089 (0.019) higher, and fifteen years later 0.077 (0.020). The change is a new level, not a temporary spike. The World Bank's measure, built from different sources, moves in the same direction: 0.10 (0.03) at the transition and 0.19 (0.09) ten years later, with far fewer transitions.
+
+Property rights rise by 0.051 (0.013) after five years and 0.063 (0.018) after fifteen. Control of corruption rises less, 0.029 (0.018) after fifteen years, and that estimate is not significant.
+
+There is one thing a careful reader will see in panel (a). Rule of law starts to rise before the formal transition: five years before, it is 0.045 (0.009) lower than the year before the transition, relative to the controls. What does that mean? The formal transition is the end of a process, not its beginning. Protests, negotiations and openings come first; the ballot comes last. This is consistent with our mechanism, since the voice of the people is heard before the vote is counted, but it also means that transitions are not random events. We discuss this in Section~\ref{sec:limits}.
+
+\subsection{Does change erase colonial history?}
+
+Prediction P4 says that where voters demanded change, colonial history should lose its power. We split the 76 countries of the settler-mortality sample by whether they had an upward break in rule of law within three years before to seven years after a democratization.
+
+\begin{table}[H]
+\centering
+\caption{Settler mortality and today's institutions, by Vox Populi break}\label{tab:p4}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{No Vox Populi break (42)} & \multicolumn{2}{c}{Vox Populi break (34)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Outcome & Slope & $R^2$ & Slope & $R^2$ \\
+\midrule
+World Bank rule of law & $-0.447$ (0.069) & 0.52 & $-0.203$ (0.094) & 0.09 \\
+V-Dem rule of law, 2015--2024 & $-0.132$ (0.019) & 0.44 & $-0.071$ (0.025) & 0.11 \\
+Log GDP per head & $-0.561$ (0.097) & 0.47 & $-0.553$ (0.096) & 0.48 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} OLS of the outcome on log settler mortality within each group; HC1 standard errors in parentheses. A Vox Populi break is an upward break of at least 0.1 in V-Dem rule of law within three years before to seven years after a democratization (polyarchy dating). The difference in slopes has $t=2.1$ for the World Bank measure, $t=2.0$ for V-Dem and $t=0.1$ for GDP.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:p4} gives the answer. Where voters broke with their institutional past, colonial history explains a tenth of today's rule of law. Where they did not, it explains half. Since 1900--1919, rule of law rose by 0.17 in the first group and by 0.01 in the second.
+
+\subsection{Can the voice choose worse?}
+
+Prediction P5 says that the voice of the people is not a guarantee of good change. Of the 94 large downward breaks in rule of law, 14 begin while the country is a democracy (average polyarchy of at least 0.5 in the five years before the break).
+
+\begin{table}[H]
+\centering
+\caption{Downward breaks in rule of law that begin under democracy}\label{tab:worse}
+\small
+\begin{tabular}{lcccl}
+\toprule
+Country & Break & Shift & Polyarchy before & Autocratic reversal nearby \\
+\midrule
+Germany & 1930 & $-0.52$ & 0.61 & yes \\
+France & 1931 & $-0.13$ & 0.56 & no \\
+Czechoslovakia & 1939 & $-0.60$ & 0.74 & yes \\
+India & 1968 & $-0.20$ & 0.65 & yes \\
+Uruguay & 1970 & $-0.46$ & 0.70 & yes \\
+Venezuela & 1973 & $-0.13$ & 0.68 & no \\
+Chile & 1974 & $-0.48$ & 0.58 & yes \\
+Sri Lanka & 1978 & $-0.17$ & 0.58 & yes \\
+Solomon Islands & 1999 & $-0.19$ & 0.53 & yes \\
+Venezuela & 2000 & $-0.49$ & 0.73 & yes \\
+Mongolia & 2005 & $-0.11$ & 0.67 & no \\
+Nicaragua & 2007 & $-0.29$ & 0.59 & no \\
+Hungary & 2010 & $-0.21$ & 0.84 & yes \\
+Turkey & 2010 & $-0.38$ & 0.60 & yes \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Notes:} Bai--Perron breaks in V-Dem rule of law with a shift of $-0.1$ or more, in countries with average polyarchy of at least 0.5 in the five years before the break. An autocratic reversal is nearby if one is dated (by polyarchy or by Boix--Miller--Rosato) from three years before to seven years after the break. Country names follow V-Dem's codes; the Czech code covers Czechoslovakia in 1939.
+\end{minipage}
+\end{table}
+
+Not all of these are the voice choosing worse. Czechoslovakia in 1939 was an occupation, and the breaks in Chile and Uruguay end in the military coups of 1973. But several are exactly the case in our framework: elected governments that weakened the rules. Germany in 1930, Venezuela after 1999, Nicaragua after 2007, Hungary and Turkey after 2010. In most of these cases, the erosion of the rule of law came first and the loss of democracy followed. The voice of the people can choose institutions for the worse, and once it does, it may lose the power to choose again.
+
+What does this mean for policy? It means that giving people a voice is necessary but not sufficient. The design of the democratic arrangement matters: whether the voice can be captured by a leader who promises more today and weakens the rules tomorrow.
+
+\section{What has not moved yet: income}\label{sec:income}
+
+The last row of Table~\ref{tab:p4} is a result in itself. Colonial history predicts income equally well in both groups. Institutions moved; income has not caught up yet.
+
+The event study tells the same story. Log GDP per head is 0.029 (0.030) higher ten years after a transition and 0.049 (0.042) after fifteen, relative to countries that stayed autocratic. Neither estimate is significant. \citet{ANRR2019} find that democracy raises income by about 20 percent in the long run, over a horizon of 25 years or more. Our shorter horizon is consistent with a slow effect.
+
+Why would income move more slowly than institutions? Our companion paper \citep{GiornoTebaldi2026} gives one answer. Institutions raise income through the effective rate of return on investment: better rules raise the expected return to physical and human capital, investors respond, and capital accumulates over years. Institutions are the first step of that chain, not the last. The threshold models point the same way: in \citet{DiasMcDermott2006}, better institutions work through a larger supply of entrepreneurs and a larger demand for human capital, and in \citet{GoodfriendMcDermott1995}, growth starts only once learning becomes worthwhile. Both take time. Testing whether investment and the effective rate of return rise after Vox Populi breaks, and whether income follows with a lag, is the natural next step.
+
+\section{What is not yet proven}\label{sec:limits}
+
+We have shown that history persists where voters defend it, and that institutions break when voters demand change. We have not shown that the voice \emph{causes} the break. Three points stand between our results and a causal claim.
+
+\textbf{Transitions are not random.} Rule of law starts to rise before the formal transition. A common cause, such as an economic crisis or the fall of a foreign patron, could move both democracy and institutions. The standard answer in this literature is to use regional waves of democratization as an instrument, following \citet{ANRR2019}: a country's transition is more likely when its neighbours democratize, for reasons unrelated to its own institutions. This is the next step.
+
+\textbf{The voice was inherited, so it is not independent of colonial history.} Democratic experience is correlated with settler mortality, because in the settler colonies the voice came with the settlers (Section~\ref{sec:inherited}). This is part of our argument, but it also means that the cross-section cannot fully separate the voice from what else the settlers brought. Separating the two needs within-country variation in voice, which the event study begins to provide, and the imported-voice test proposed in Section~\ref{sec:inherited}.
+
+\textbf{The shape of the relation.} The contrast between countries with and without voice is clear, but the interaction with a continuous measure of voice is not significant (Table~\ref{tab:smalln}). The relation may be a threshold rather than a line. A model with an explicit threshold in voice is a natural next step.
+
+\textbf{Land in Africa.} Our original motivation was that in many African countries land is not yet held as private property but under customary tenure. V-Dem's property-rights index does not measure this: it rose most in Sub-Saharan Africa (by 0.47 since 1900--1919), because it scores formal rights in general. Within Sub-Saharan Africa, settler mortality does not predict today's rule of law (slope $-0.11$, s.e.\ 0.09). A direct test needs data on customary land tenure.
+
+\section{Conclusion}\label{sec:concl}
+
+We started with a question: why do some former colonies still carry their colonial institutions, while others do not? The persistence view says that history sets institutions. Our answer is that history persists only where people keep it.
+
+The evidence is consistent across tests. Institutions are persistent but not a unit root. Colonial history predicts today's institutions where citizens had a voice, and fails to predict them where they had none. When the voice demanded change, institutions broke, the break lasted, and colonial history lost most of its power to predict.
+
+What does this mean for long-run policy? If institutions were inherited, poor countries would have to wait for history to change. If institutions are kept, the question becomes who keeps them and what they choose to keep. The policy lesson is not to wait for history but to give citizens an effective voice, and to design the democratic arrangement so that the voice can choose good institutions and defend them.
+
+We leave open questions for the young generation of economists. Does the voice cause the break, or does something else cause both? How long does it take for income to follow institutions, and through which channel? And how should a democratic arrangement be designed so that the voice of the people chooses institutions that raise the return to investment, not only institutions that protect the past?
+
+\begin{thebibliography}{99}
+
+\bibitem[Acemoglu et al.(2001)]{AJR2001}
+Acemoglu, D., Johnson, S., Robinson, J.A. (2001). The colonial origins of comparative development: An empirical investigation. \emph{American Economic Review} 91(5), 1369--1401. doi:10.1257/aer.91.5.1369.
+
+\bibitem[Acemoglu et al.(2002)]{AJR2002}
+Acemoglu, D., Johnson, S., Robinson, J.A. (2002). Reversal of fortune: Geography and institutions in the making of the modern world income distribution. \emph{Quarterly Journal of Economics} 117(4), 1231--1294. doi:10.1162/003355302320935025.
+
+\bibitem[Acemoglu et al.(2019)]{ANRR2019}
+Acemoglu, D., Naidu, S., Restrepo, P., Robinson, J.A. (2019). Democracy does cause growth. \emph{Journal of Political Economy} 127(1), 47--100. doi:10.1086/700936.
+
+\bibitem[Acemoglu and Robinson(2006)]{AcemogluRobinson2006}
+Acemoglu, D., Robinson, J.A. (2006). \emph{Economic Origins of Dictatorship and Democracy}. Cambridge: Cambridge University Press.
+
+\bibitem[Albouy(2012)]{Albouy2012}
+Albouy, D.Y. (2012). The colonial origins of comparative development: An empirical investigation: Comment. \emph{American Economic Review} 102(6), 3059--3076. doi:10.1257/aer.102.6.3059.
+
+\bibitem[Bai and Perron(1998)]{BaiPerron1998}
+Bai, J., Perron, P. (1998). Estimating and testing linear models with multiple structural changes. \emph{Econometrica} 66(1), 47--78. doi:10.2307/2998540.
+
+\bibitem[Bai and Perron(2003)]{BaiPerron2003}
+Bai, J., Perron, P. (2003). Computation and analysis of multiple structural change models. \emph{Journal of Applied Econometrics} 18(1), 1--22. doi:10.1002/jae.659.
+
+\bibitem[Boix et al.(2013)]{BMR2013}
+Boix, C., Miller, M., Rosato, S. (2013). A complete data set of political regimes, 1800--2007. \emph{Comparative Political Studies} 46(12), 1523--1554. doi:10.1177/0010414012463905.
+
+\bibitem[Coppedge et al.(2026)]{VDem2026}
+Coppedge, M., Gerring, J., Knutsen, C.H., Lindberg, S.I., Teorell, J., et al. (2026). V-Dem Country-Year Dataset v16. Varieties of Democracy (V-Dem) Project, University of Gothenburg.
+
+\bibitem[Dahlberg et al.(2026)]{QoG2026}
+Dahlberg, S., et al. (2026). The Quality of Government Standard Dataset, version January 2026. University of Gothenburg: The Quality of Government Institute.
+
+\bibitem[Dell(2010)]{Dell2010}
+Dell, M. (2010). The persistent effects of Peru's mining mita. \emph{Econometrica} 78(6), 1863--1903. doi:10.3982/ECTA8121.
+
+\bibitem[Dias and McDermott(2006)]{DiasMcDermott2006}
+Dias, J., McDermott, J. (2006). Institutions, education, and development: The role of entrepreneurs. \emph{Journal of Development Economics} 80(2), 299--328. doi:10.1016/j.jdeveco.2005.04.004.
+
+\bibitem[Dube et al.(2023)]{Dube2023}
+Dube, A., Girardi, D., Jord\`a, \`O., Taylor, A.M. (2023). A local projections approach to difference-in-differences. NBER Working Paper 31184. doi:10.3386/w31184.
+
+\bibitem[Easterly and Levine(2016)]{EasterlyLevine2016}
+Easterly, W., Levine, R. (2016). The European origins of economic development. \emph{Journal of Economic Growth} 21(3), 225--257. doi:10.1007/s10887-016-9130-y.
+
+\bibitem[Engerman and Sokoloff(1997)]{EngermanSokoloff1997}
+Engerman, S.L., Sokoloff, K.L. (1997). Factor endowments, institutions, and differential paths of growth among New World economies. In S. Haber (ed.), \emph{How Latin America Fell Behind}, 260--304. Stanford: Stanford University Press.
+
+\bibitem[Galton(1907)]{Galton1907}
+Galton, F. (1907). Vox populi. \emph{Nature} 75(1949), 450--451. doi:10.1038/075450a0.
+
+\bibitem[Giorno and Giorno(2026)]{GiornoGiorno2026}
+Giorno, J., Giorno, M.H.P.A. (2026). A new methodology for true cycles: Why we should never use the HP, Hamilton or any other filter. Working paper, Maring\'a State University.
+
+\bibitem[Giorno and Tebaldi(2026)]{GiornoTebaldi2026}
+Giorno, J., Tebaldi, E. (2026). Institutional history does not set country destiny: Why institutional reforms should target the effective rate of return on investment. Working paper, Maring\'a State University.
+
+\bibitem[Glaeser et al.(2004)]{Glaeser2004}
+Glaeser, E.L., La Porta, R., Lopez-de-Silanes, F., Shleifer, A. (2004). Do institutions cause growth? \emph{Journal of Economic Growth} 9(3), 271--303. doi:10.1023/B:JOEG.0000038933.16398.ed.
+
+\bibitem[Goodfriend and McDermott(1995)]{GoodfriendMcDermott1995}
+Goodfriend, M., McDermott, J. (1995). Early development. \emph{American Economic Review} 85(1), 116--133.
+
+\bibitem[Jord\`a(2005)]{Jorda2005}
+Jord\`a, \`O. (2005). Estimation and inference of impulse responses by local projections. \emph{American Economic Review} 95(1), 161--182. doi:10.1257/0002828053828518.
+
+\bibitem[Kaufmann et al.(2011)]{Kaufmann2011}
+Kaufmann, D., Kraay, A., Mastruzzi, M. (2011). The Worldwide Governance Indicators: Methodology and analytical issues. \emph{Hague Journal on the Rule of Law} 3(2), 220--246. doi:10.1017/S1876404511200046.
+
+\bibitem[La Porta et al.(2008)]{LaPorta2008}
+La Porta, R., Lopez-de-Silanes, F., Shleifer, A. (2008). The economic consequences of legal origins. \emph{Journal of Economic Literature} 46(2), 285--332. doi:10.1257/jel.46.2.285.
+
+\bibitem[Liu et al.(1997)]{LWZ1997}
+Liu, J., Wu, S., Zidek, J.V. (1997). On segmented multivariate regression. \emph{Statistica Sinica} 7(2), 497--525.
+
+\bibitem[Marshall and Gurr(2020)]{Polity5}
+Marshall, M.G., Gurr, T.R. (2020). Polity5: Political Regime Characteristics and Transitions, 1800--2018. Dataset Users' Manual. Center for Systemic Peace.
+
+\bibitem[Nickell(1981)]{Nickell1981}
+Nickell, S. (1981). Biases in dynamic models with fixed effects. \emph{Econometrica} 49(6), 1417--1426. doi:10.2307/1911408.
+
+\bibitem[Nunn(2009)]{Nunn2009}
+Nunn, N. (2009). The importance of history for economic development. \emph{Annual Review of Economics} 1, 65--92. doi:10.1146/annurev.economics.050708.143336.
+
+\bibitem[Papaioannou and Siourounis(2008)]{Papaioannou2008}
+Papaioannou, E., Siourounis, G. (2008). Democratisation and growth. \emph{Economic Journal} 118(532), 1520--1551. doi:10.1111/j.1468-0297.2008.02189.x.
+
+\bibitem[Pesaran(2007)]{Pesaran2007}
+Pesaran, M.H. (2007). A simple panel unit root test in the presence of cross-section dependence. \emph{Journal of Applied Econometrics} 22(2), 265--312. doi:10.1002/jae.951.
+
+\bibitem[Putterman and Weil(2010)]{PuttermanWeil2010}
+Putterman, L., Weil, D.N. (2010). Post-1500 population flows and the long-run determinants of economic growth and inequality. \emph{Quarterly Journal of Economics} 125(4), 1627--1682. doi:10.1162/qjec.2010.125.4.1627.
+
+\end{thebibliography}
+
+\end{document}

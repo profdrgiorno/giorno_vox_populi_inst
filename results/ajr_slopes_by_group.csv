@@ -1,0 +1,29 @@
+sample,outcome,n,slope,se,r2
+all,wbgi_rle,76,-0.3496,0.0574,0.3025
+"changers (property, above-median rise)",wbgi_rle,38,-0.1596,0.0854,0.0955
+non-changers (property),wbgi_rle,38,-0.5566,0.071,0.4991
+changers (rule of law),wbgi_rle,38,-0.2377,0.086,0.1349
+non-changers (rule of law),wbgi_rle,38,-0.4027,0.081,0.4131
+Sub-Saharan Africa,wbgi_rle,28,-0.1083,0.0888,0.0721
+rest of former colonies,wbgi_rle,48,-0.5753,0.0901,0.3683
+all,lgdp,75,-0.5479,0.066,0.4573
+"changers (property, above-median rise)",lgdp,38,-0.4263,0.1265,0.3009
+non-changers (property),lgdp,37,-0.6878,0.0935,0.5682
+changers (rule of law),lgdp,38,-0.3339,0.1247,0.1761
+non-changers (rule of law),lgdp,37,-0.649,0.076,0.6629
+Sub-Saharan Africa,lgdp,28,-0.2047,0.1189,0.113
+rest of former colonies,lgdp,47,-0.4768,0.0943,0.32
+all,prop1,76,-0.0376,0.0125,0.0902
+"changers (property, above-median rise)",prop1,38,0.0005,0.01,0.0001
+non-changers (property),prop1,38,-0.0953,0.0223,0.3209
+changers (rule of law),prop1,38,-0.0343,0.0208,0.0653
+non-changers (rule of law),prop1,38,-0.0393,0.0167,0.1092
+Sub-Saharan Africa,prop1,28,0.0096,0.0185,0.0045
+rest of former colonies,prop1,48,-0.0493,0.0176,0.1088
+all,prop0,76,-0.0933,0.0179,0.249
+"changers (property, above-median rise)",prop0,38,-0.001,0.0172,0.0001
+non-changers (property),prop0,38,-0.1141,0.0253,0.3398
+changers (rule of law),prop0,38,-0.0628,0.0391,0.0895
+non-changers (rule of law),prop0,38,-0.1076,0.0183,0.4029
+Sub-Saharan Africa,prop0,28,0.0113,0.0333,0.0051
+rest of former colonies,prop0,48,-0.1214,0.0208,0.2761

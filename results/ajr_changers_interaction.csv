@@ -1,0 +1,9 @@
+split,outcome,n,slope_nonchangers,se_non,slope_changers,diff,se_diff,t_diff
+"raw rise, property rights",wbgi_rle,76,-0.557,0.071,-0.16,0.397,0.111,3.576
+"raw rise, property rights",lgdp,75,-0.688,0.093,-0.426,0.262,0.157,1.663
+"raw rise, rule of law",wbgi_rle,76,-0.403,0.081,-0.238,0.165,0.118,1.397
+"raw rise, rule of law",lgdp,75,-0.649,0.076,-0.334,0.315,0.146,2.157
+"rise beyond 1900s-level prediction, property",wbgi_rle,76,-0.397,0.092,-0.365,0.032,0.114,0.282
+"rise beyond 1900s-level prediction, property",lgdp,75,-0.616,0.081,-0.563,0.053,0.117,0.453
+"rise beyond 1900s-level prediction, rule of law",wbgi_rle,76,-0.124,0.079,-0.42,-0.296,0.1,-2.951
+"rise beyond 1900s-level prediction, rule of law",lgdp,75,-0.432,0.092,-0.564,-0.132,0.132,-0.998
